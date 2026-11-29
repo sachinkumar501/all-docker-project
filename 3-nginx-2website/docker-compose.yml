@@ -1,0 +1,16 @@
+services:
+  nginx:
+    image: nginx:alpine
+    container_name: nginx
+    ports:
+      - "8010:80"
+      - "8020:81"
+    volumes: 
+      - ./index1.html:/usr/share/nginx/html/myweb1/index1.html
+      - ./index2.html:/usr/share/nginx/html/myweb2/index2.html
+      - ./nginx.conf:/etc/nginx/nginx.conf
+
+      # apk add vim
+      # docker compose up -d  (--build))
+      # docker exec -it nginx bash
+      # docker compose down --rmi all (-v)

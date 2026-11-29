@@ -1,0 +1,16 @@
+npm create vite@latest vite-app (5173) after exiting (npm run dev) (npm run build & npm start)
+npx create-vite@latest vite-app (5173)
+// vite is use for js all frontend aframework (react, angular, next)
+
+npx create-react-app react-app (3000) cd & npm start
+
+npm create next-app next-app (3000) cd & npm run dev or npm run build & npm start
+npx create-next-app next-app (3000) cd & npm run dev or npm run build & npm start
+
+npm create ex-app ex-app (4000)     cd & npm install & npm start or npm run dev  (not build) -> only for frontend
+
+
+
+
+
+

@@ -1,0 +1,106 @@
+ docker run -d `
+ -p 27017:27017 `
+ --name mongo `
+ --network mongo-network `
+ -e MONGO_INITDB_ROOT_USERNAME=admin `
+ -e MONGO_INITDB_ROOT_PASSWORD=qwerty `
+ mongo
+
+
+ docker run -d `
+ -p 8081:8081 `
+ --name mongo-express `
+ --network mongo-network `
+ -e ME_CONFIG_MONGODB_ADMINUSERNAME=admin `
+ -e ME_CONFIG_MONGODB_ADMINPASSWORD=qwerty `
+ -e ME_CONFIG_MONGODB_URL="mongodb://admin:qwerty@mongo:27017" `
+ mongo-express
+
+
+
+
+  # ------------------------------------------
+  # सर्विस 1: आपका मुख्य एप्लिकेशन (App/Backend)
+  # ------------------------------------------
+services:  
+  app:
+    build: .                     # इसी फोल्डर की Dockerfile से इमेज बनाएगा
+    container_name: mera-app     # कंटेनर को एक आसान नाम देने के लिए
+    ports:
+      - "8000:5000"              # बाहर का पोर्ट (8000) : कंटेनर के अंदर का पोर्ट (5000)
+    env_file:
+      - .env                     # पासवर्ड और गुप्त जानकारी .env फाइल से उठाएगा
+    environment:
+      - DB_HOST=database         # ऐप को बताता है कि डेटाबेस का पता 'database' सर्विस है
+    volumes:
+      - .:/app                   # आपके कंप्यूटर के कोड को कंटेनर से लाइव जोड़ता है
+    depends_on:
+      - database                 # पहले डेटाबेस चालू होगा, उसके बाद यह ऐप चलेगा
+    networks:
+      - app-network              # दोनों को एक ही प्राइवेट नेटवर्क में रखने के लिए
+    restart: unless-stopped      # ऐप क्रैश होने पर अपने आप दोबारा चालू हो जाएगा
+
+  # ------------------------------------------
+  # सर्विस 2: डेटाबेस (जैसे Postgres, MySQL या Mongo)
+  # ------------------------------------------
+  database:
+    image: postgres:15-alpine    # सीधे Docker Hub से तैयार हल्की इमेज लेगा
+    container_name: mera-db
+    environment:
+      - POSTGRES_USER=admin
+      - POSTGRES_PASSWORD=secret123
+      - POSTGRES_DB=mydb
+    volumes:
+      - db-data:/var/lib/postgresql/data  # डेटा को परमानेंट सेव रखने के लिए
+    networks:
+      - app-network
+    restart: unless-stopped
+
+# ------------------------------------------
+# नीचे के 2 हिस्से: डेटा और नेटवर्क की सुरक्षा के लिए
+# ------------------------------------------
+volumes:
+  db-data:                       # यह हार्ड डिस्क में एक सुरक्षित जगह बनाता है
+
+networks:
+  app-network:                   # एक सुरक्षित प्राइवेट वाई-फाई जैसा नेटवर्क
+                                 # command : npm start
+
+
+
+
+
+
+  # 1. बेस इमेज: हल्की और पक्की वर्जन वाली इमेज चुनें (latest न लिखें)
+FROM node:22-alpine
+
+# 2. वर्किंग फोल्डर: कंटेनर के अंदर एक साफ-सुथरा फोल्डर बनाएं
+WORKDIR /app
+
+# 3. डिपेंडेंसी पहले कॉपी करें (ताकि री-बिल्ड तेज़ हो - Caching Trick)
+COPY package*.json ./
+RUN npm ci --only=production
+
+# 4. बाकी का पूरा प्रोजेक्ट कोड कॉपी करें
+COPY . .
+
+# 5. सुरक्षा, पोर्ट और स्टार्ट कमांड
+USER node
+EXPOSE 3000
+CMD ["node", "server.js"]
+
+
+
+
+FROM python:3.12-slim
+WORKDIR /app
+
+COPY requirements.txt ./
+RUN pip install --no-cache-dir -r requirements.txt
+
+COPY . .
+
+EXPOSE 8000
+CMD ["python", "app.py"]
+
+

@@ -1,0 +1,21 @@
+services:
+  ubuntu:
+    image: ubuntu:latest
+    container_name: ubuntu-container
+    ports:
+      - "8010:80"
+    volumes:
+      - my_data:/root/data
+    stdin_open: true   # docker run के -i जैसा
+    tty: true  
+
+volumes:
+  my_data:
+    
+
+
+# docker compose up -d  (--build))
+# docker exec -it ubuntu-container bash
+# docker compose down --rmi all (-v)
+
+# docker run -it --rm --name ubuntu-container -p 8010:80 -v my_data:/root/data ubuntu:latest

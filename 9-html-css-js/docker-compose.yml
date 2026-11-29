@@ -1,0 +1,10 @@
+services:
+  full-static-web:
+    image: nginx:latest
+    container_name: full-static-container
+    ports:
+      - "8010:80"
+    volumes:
+      - ./index.html:/usr/share/nginx/html/index.html
+      - ./style.css:/usr/share/nginx/html/style.css
+      - ./script.js:/usr/share/nginx/html/script.js

@@ -1,0 +1,22 @@
+services:
+  # Apni Node.js service ka naam
+  exp-app:
+    # Current folder ke Dockerfile se image build karein
+    build:
+      context: .
+      dockerfile: Dockerfile  # agar dockerfile kahi aur ho ya iska naam alag ho
+
+    # Container ka custom naam
+    container_name: node-express-app
+
+    # Host machine ka port 3000 aur container ka port 3000 map karein
+    ports:
+      - "3000:3000"
+
+    # Environment variables set karein
+    environment:
+      - NODE_ENV=production
+      - PORT=3000
+
+    # Code change karne par container ko auto-restart karein (jab tak manually stop na ho)
+    restart: unless-stopped

@@ -1,0 +1,13 @@
+services:
+  nginx:
+    working_dir: /app
+    image: nginx:latest
+    container_name: nginx
+    ports:
+      - "8010:80"
+    volumes: 
+      - ./index.html:/usr/share/nginx/html/index.html
+
+      # docker compose up -d  (--build))
+      # docker exec -it nginx bash
+      # docker compose down --rmi all (-v)

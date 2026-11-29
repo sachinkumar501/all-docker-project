@@ -1,0 +1,13 @@
+services:
+  react-app:
+    #working_dir: /app
+    build:
+      context: .
+      dockerfile: Dockerfile # (useless)
+    container_name: react-app
+    image: react-app
+    ports:
+      - "8010:80"
+    restart: unless-stopped
+    volumes:
+      - .:/app

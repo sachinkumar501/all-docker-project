@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <title>HTML + CSS + JS Docker App</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h2>Cloud App Dashboard</h2>
+        <p>Nginx container se serve ho rahi static web app.</p>
+        
+        <!-- Button dabane par script.js ka checkServer() function chalega -->
+        <button onclick="checkServer()">Check Container Status</button>
+        
+        <p id="status-text">Status: Waiting for action...</p>
+    </div>
+
+    <!-- JavaScript file ko jodne ke liye -->
+    <script src="script.js"></script>
+</body>
+</html>

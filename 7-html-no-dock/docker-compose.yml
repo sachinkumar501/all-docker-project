@@ -1,0 +1,8 @@
+services: 
+  myhtml:
+    image: nginx:latest
+    container_name: html-container
+    ports:
+      - "8010:80"
+    volumes:
+      - ./index.html:/usr/share/nginx/html/index.html

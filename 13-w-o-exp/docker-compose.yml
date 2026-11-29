@@ -1,0 +1,14 @@
+services:
+  wo-app:
+    working_dir: /app
+    build: .
+    ports:
+      - "3000:3000"
+    volumes:
+    - ./index.js:/app/index.js 
+    
+    ## bina volume ke index.js se new info nahi fetch hoga
+
+    # docker compose up -d
+    # docker compose down (--rmi all)
+    # docker compose restart //no need of volume for new info fetch
